@@ -14,6 +14,8 @@ export interface RouteMeta {
   profileFirstName?: string;
   profileLastName?: string;
   articleAuthor?: string;
+  articlePublishedTime?: string;
+  articleModifiedTime?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -27,18 +29,23 @@ function buildWebsiteNode(): Record<string, unknown> {
     name: site.siteName,
     alternateName: site.person.shortName,
     url: `${site.domain}/`,
+    inLanguage: site.person.knowsLanguage,
+    publisher: { '@id': PERSON_ID },
   };
 }
 
-function buildPersonNode(): Record<string, unknown> {
+function buildPersonNode(webpageId = `${site.domain}/#webpage`): Record<string, unknown> {
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
     url: `${site.domain}/`,
+    mainEntityOfPage: { '@id': webpageId },
     name: site.person.name,
     alternateName: [...site.person.alternateNames],
     givenName: site.person.givenName,
     familyName: site.person.familyName,
+    jobTitle: site.person.jobTitle,
+    knowsLanguage: site.person.knowsLanguage,
     email: `mailto:${site.person.email}`,
     image: `${site.domain}${site.person.socialImage}`,
     description: site.person.bio,
@@ -56,7 +63,12 @@ function buildPersonNode(): Record<string, unknown> {
       '@type': 'CollegeOrUniversity',
       name: site.education.institution,
       alternateName: site.education.shortInstitution,
-      url: site.education.departmentUrl,
+      url: site.education.institutionUrl,
+      department: {
+        '@type': 'Organization',
+        name: site.education.departmentName,
+        url: site.education.departmentUrl,
+      },
     },
     knowsAbout: [...site.knowsAbout],
     sameAs: site.socialProfiles.map((profile) => profile.href),
@@ -64,19 +76,22 @@ function buildPersonNode(): Record<string, unknown> {
 }
 
 function buildHomeJsonLd(): Record<string, unknown> {
+  const webpageId = `${site.domain}/#webpage`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       buildWebsiteNode(),
       {
         '@type': 'ProfilePage',
-        '@id': `${site.domain}/#webpage`,
+        '@id': webpageId,
         url: `${site.domain}/`,
         name: 'Omesh Sidda (Omesh) — Web Developer & Linux Portfolio',
+        dateCreated: site.pageDates.home.dateCreated,
+        dateModified: site.pageDates.home.dateModified,
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
       },
-      buildPersonNode(),
+      buildPersonNode(webpageId),
       {
         '@type': 'ItemList',
         '@id': `${site.domain}/#projects-list`,
@@ -94,6 +109,7 @@ function buildHomeJsonLd(): Record<string, unknown> {
 
 function buildAboutJsonLd(): Record<string, unknown> {
   const pageUrl = `${site.domain}/about`;
+  const webpageId = `${pageUrl}#webpage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   return {
     '@context': 'https://schema.org',
@@ -101,14 +117,16 @@ function buildAboutJsonLd(): Record<string, unknown> {
       buildWebsiteNode(),
       {
         '@type': 'ProfilePage',
-        '@id': `${pageUrl}#webpage`,
+        '@id': webpageId,
         url: pageUrl,
         name: 'About Omesh Sidda (Omesh) — GPCET CSE, Linux & AI Agents',
+        dateCreated: site.pageDates.about.dateCreated,
+        dateModified: site.pageDates.about.dateModified,
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': PERSON_ID },
         breadcrumb: { '@id': breadcrumbId },
       },
-      buildPersonNode(),
+      buildPersonNode(webpageId),
       {
         '@type': 'BreadcrumbList',
         '@id': breadcrumbId,
@@ -146,6 +164,8 @@ function buildProjectJsonLd(project: ProjectData): Record<string, unknown> {
     programmingLanguage: project.schema.programmingLanguage,
     keywords: project.schema.keywords,
     screenshot: `${site.domain}${project.image}`,
+    datePublished: project.datePublished,
+    dateModified: project.dateModified,
     author: { '@id': PERSON_ID },
   };
 
@@ -166,6 +186,8 @@ function buildProjectJsonLd(project: ProjectData): Record<string, unknown> {
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
         name: `${project.title} — ${project.category} | ${site.person.name}`,
+        datePublished: project.datePublished,
+        dateModified: project.dateModified,
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': `${pageUrl}#software` },
         breadcrumb: { '@id': breadcrumbId },
@@ -212,7 +234,7 @@ const projectDescriptions: Record<string, { title: string; description: string }
       'Case study for pam.io by Omesh Sidda: a TypeScript and HTML5 Canvas snake arena with 5 bot personalities, King Cobra boss fight, 12 skins, and mobile controls.',
   },
   'gpcet-redesign': {
-    title: 'GPCET Redesign — Institutional Portal & Pipeline | Omesh Sidda',
+    title: 'GPCET Redesign — Portal & Pipeline | Omesh Sidda',
     description:
       'GPCET Redesign by Omesh Sidda: Next.js 15, React 19, TypeScript, and Supabase portal indexing 936 Markdown pages, 452 faculty records, and 5,822 documents.',
   },
@@ -266,6 +288,8 @@ export function getRouteMeta(path: string): RouteMeta {
       ogImageHeight: 800,
       ogImageAlt: project.alt,
       articleAuthor: site.person.name,
+      articlePublishedTime: project.datePublished,
+      articleModifiedTime: project.dateModified,
       jsonLd: buildProjectJsonLd(project),
     };
   }
@@ -335,6 +359,16 @@ export function renderRouteHead(path: string): string {
   }
   if (meta.articleAuthor) {
     lines.push(`  <meta property="article:author" content="${escapeAttr(meta.articleAuthor)}">`);
+  }
+  if (meta.ogType === 'article' && meta.articlePublishedTime) {
+    lines.push(
+      `  <meta property="article:published_time" content="${escapeAttr(meta.articlePublishedTime)}">`,
+    );
+  }
+  if (meta.ogType === 'article' && meta.articleModifiedTime) {
+    lines.push(
+      `  <meta property="article:modified_time" content="${escapeAttr(meta.articleModifiedTime)}">`,
+    );
   }
 
   lines.push(
@@ -412,6 +446,16 @@ export function syncDocumentHead(path: string): void {
   upsertMeta('property', 'profile:first_name', meta.profileFirstName);
   upsertMeta('property', 'profile:last_name', meta.profileLastName);
   upsertMeta('property', 'article:author', meta.articleAuthor);
+  upsertMeta(
+    'property',
+    'article:published_time',
+    meta.ogType === 'article' ? meta.articlePublishedTime : undefined,
+  );
+  upsertMeta(
+    'property',
+    'article:modified_time',
+    meta.ogType === 'article' ? meta.articleModifiedTime : undefined,
+  );
 
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', meta.title);

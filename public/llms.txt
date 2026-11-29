@@ -1,0 +1,30 @@
+# Omesh Sidda (Omesh)
+
+> Portfolio of Omesh Sidda (Omesh), a first-year B.Tech Computer Science and Engineering student at G. Pullaiah College of Engineering and Technology (GPCET), Kurnool, Andhra Pradesh, India. Builds web applications, manages headless Linux servers, and runs Hermes AI agents.
+
+## Canonical Pages
+
+- [Home](https://omeshsidda.me/): Portfolio overview, selected projects, about summary, workbench capabilities, and contact.
+- [About](https://omeshsidda.me/about): Background, GPCET B.Tech CSE education, workbench capabilities, and project case studies.
+- [MindGraph](https://omeshsidda.me/projects/mindgraph): Case study for MindGraph, a Next.js App Router, React Flow, and Zod tool that turns topics, notes, or captioned YouTube videos into interactive three-level mind maps with PNG and Markdown export.
+- [pam.io](https://omeshsidda.me/projects/pam-io): Case study for pam.io, a TypeScript and HTML5 Canvas browser snake arena with five bot personalities, a King Cobra boss fight, 12 unlockable skins, and mobile joystick controls.
+- [GPCET Redesign](https://omeshsidda.me/projects/gpcet-redesign): Case study for GPCET Redesign, a Next.js 15, React 19, TypeScript, Tailwind CSS, and Supabase institutional portal backed by a content pipeline indexing 936 Markdown pages, 452 faculty records, and 5,822 cataloged documents.
+
+## Technical Stack & Capabilities
+
+- **Web development**: TypeScript, React 19, Next.js (App Router / Next.js 15), HTML5 Canvas, Tailwind CSS, Zod, Supabase, and prerendered Vite static HTML on Firebase Hosting.
+- **Systems & tooling**: Headless Linux server administration, systemd services, Hermes AI agents, DNS and HTTPS networking, reverse engineering, and web scraping into structured Markdown datasets.
+
+## Projects & Source Code
+
+- **MindGraph**: [Live](https://mind-graph-nine.vercel.app) · [GitHub](https://github.com/omeshsidda-ui/MindGraph)
+- **pam.io**: [Live](https://pam-io.vercel.app) · [GitHub](https://github.com/omeshsidda-ui/pam.io)
+- **GPCET Redesign**: [Live](https://gpcet-redesign.vercel.app) · [GitHub](https://github.com/omeshsidda-ui/gpcet-redesign)
+
+## Contact & Public Profiles
+
+- **Email**: [omeshsidda@gmail.com](mailto:omeshsidda@gmail.com)
+- **GitHub**: [omeshsidda-ui](https://github.com/omeshsidda-ui)
+- **LinkedIn**: [Omesh Sidda](https://www.linkedin.com/in/omesh-sidda-a51988343/)
+- **X**: [@omeshsidda](https://x.com/omeshsidda)
+- **Sitemap**: [sitemap.xml](https://omeshsidda.me/sitemap.xml)
