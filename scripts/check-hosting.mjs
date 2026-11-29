@@ -59,7 +59,7 @@ const subpages = [
   {
     path: '/projects/gpcet-redesign',
     canonical: 'https://omeshsidda.me/projects/gpcet-redesign',
-    title: 'GPCET Redesign — Institutional Portal &amp; Pipeline | Omesh Sidda',
+    title: 'GPCET Redesign — Portal &amp; Pipeline | Omesh Sidda',
     heading: 'GPCET Redesign',
     schemaTypes: ['WebApplication', 'BreadcrumbList'],
   },

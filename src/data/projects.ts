@@ -26,6 +26,8 @@ export interface ProjectData {
   architectureTitle: string;
   architecture: string[];
   specs: ProjectSpec[];
+  datePublished: string;
+  dateModified: string;
   schema: {
     applicationType: 'WebApplication' | 'SoftwareApplication';
     applicationCategory: 'EducationalApplication' | 'GameApplication';
@@ -72,6 +74,8 @@ export const projects: ProjectData[] = [
       { label: 'Video input', value: 'youtube-transcript' },
       { label: 'Exports', value: 'PNG (html-to-image) & Markdown' },
     ],
+    datePublished: '2026-11-21',
+    dateModified: '2026-11-26',
     schema: {
       applicationType: 'WebApplication',
       applicationCategory: 'EducationalApplication',
@@ -115,6 +119,8 @@ export const projects: ProjectData[] = [
       { label: 'Boss', value: 'King Cobra boss fight' },
       { label: 'Customization', value: '12 skins & mobile controls' },
     ],
+    datePublished: '2026-11-22',
+    dateModified: '2026-11-28',
     schema: {
       applicationType: 'SoftwareApplication',
       applicationCategory: 'GameApplication',
@@ -159,6 +165,8 @@ export const projects: ProjectData[] = [
       { label: 'Content corpus', value: '936 Markdown pages' },
       { label: 'Directory & docs', value: '452 faculty · 5,822 documents' },
     ],
+    datePublished: '2026-11-06',
+    dateModified: '2026-11-28',
     schema: {
       applicationType: 'WebApplication',
       applicationCategory: 'EducationalApplication',

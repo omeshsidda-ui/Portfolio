@@ -22,6 +22,8 @@ export const site = {
     alternateNames: ['Omesh', 'omeshsidda-ui'],
     givenName: 'Omesh',
     familyName: 'Sidda',
+    jobTitle: 'Web Developer & Computer Science Student',
+    knowsLanguage: 'en',
     email: 'omeshsidda@gmail.com',
     shortLocation: 'Kurnool, India',
     location: 'Kurnool, Andhra Pradesh, India',
@@ -38,7 +40,19 @@ export const site = {
     degree: 'B.Tech in Computer Science and Engineering',
     year: 'First-year student',
     location: 'Kurnool, Andhra Pradesh, India',
+    institutionUrl: 'https://www.gpcet.ac.in/',
+    departmentName: 'Department of Computer Science and Engineering',
     departmentUrl: 'https://www.gpcet.ac.in/cse_home/',
+  },
+  pageDates: {
+    home: {
+      dateCreated: '2026-03-24',
+      dateModified: '2026-11-29',
+    },
+    about: {
+      dateCreated: '2026-11-13',
+      dateModified: '2026-11-29',
+    },
   },
   socialProfiles: [
     {
