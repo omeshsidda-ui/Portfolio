@@ -151,6 +151,7 @@ function buildAboutJsonLd(): Record<string, unknown> {
 
 function buildProjectJsonLd(project: ProjectData): Record<string, unknown> {
   const pageUrl = `${site.domain}${project.path}`;
+  const webpageId = `${pageUrl}#webpage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const softwareNode: Record<string, unknown> = {
     '@type': [project.schema.applicationType, 'SoftwareSourceCode'],
@@ -183,7 +184,7 @@ function buildProjectJsonLd(project: ProjectData): Record<string, unknown> {
       buildWebsiteNode(),
       {
         '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
+        '@id': webpageId,
         url: pageUrl,
         name: `${project.title} — ${project.category} | ${site.person.name}`,
         datePublished: project.datePublished,
@@ -192,7 +193,7 @@ function buildProjectJsonLd(project: ProjectData): Record<string, unknown> {
         mainEntity: { '@id': `${pageUrl}#software` },
         breadcrumb: { '@id': breadcrumbId },
       },
-      buildPersonNode(),
+      buildPersonNode(webpageId),
       {
         '@type': 'BreadcrumbList',
         '@id': breadcrumbId,
